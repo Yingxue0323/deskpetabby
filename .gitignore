@@ -1,0 +1,19 @@
+/build/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+xcuserdata/
+# Superseded artwork and generated preview
+/Assets/poses.png
+/Assets/motion.png
+/Assets/settle.png
+/Assets/giant/1st.mp4
+/Assets/carry.gif
