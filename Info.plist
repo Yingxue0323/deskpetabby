@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
+<key>CFBundleIconFile</key><string>DeskPet.icns</string>
+<key>CFBundleShortVersionString</key><string>0.1.1</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>CFBundleExecutable</key><string>DeskPet</string>
 <key>CFBundleIdentifier</key><string>local.deskpet.cat</string>
 <key>CFBundlePackageType</key><string>APPL</string>
