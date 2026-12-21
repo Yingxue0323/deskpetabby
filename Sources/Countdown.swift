@@ -1,5 +1,15 @@
 import Foundation
 struct Countdown {
+    static let minuteRange = 1...180
+
+    static func parseMinutes(_ input: String) -> Int? {
+        let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
+            .applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? input
+        guard text.allSatisfy({ $0.isNumber }), let value = Int(text),
+              minuteRange.contains(value) else { return nil }
+        return value
+    }
+
     var deadline: Date?
     var paused: TimeInterval?
     mutating func start(seconds: TimeInterval, now: Date = Date()) {

@@ -1,6 +1,13 @@
 import Foundation
+assert(Countdown.parseMinutes("1") == 1)
+assert(Countdown.parseMinutes(" １８０ ") == 180)
+for input in ["", "0", "-1", "181", "2.5", "20分钟", "999999999999999999999999"] {
+    assert(Countdown.parseMinutes(input) == nil)
+}
 let epoch = Date(timeIntervalSince1970:0)
 var countdown = Countdown()
+countdown.start(seconds: Double(Countdown.parseMinutes("45")! * 60), now: epoch)
+assert(countdown.deadline == epoch + 2700)
 countdown.start(seconds:60,now:epoch)
 countdown.pause(now:epoch+12.5)
 assert(countdown.paused == 47.5)
