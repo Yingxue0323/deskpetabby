@@ -13,10 +13,23 @@ func configure(_ window: NSPanel) {
 }
 configure(petPanel)
 petPanel.setContentSize(NSSize(width:256,height:144))
+func ensurePetVisible(center: Bool = false) {
+    let frame = petPanel.frame
+    if !center && NSScreen.screens.contains(where: { $0.visibleFrame.contains(frame) }) { return }
+    let pointerScreen = NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) }
+    guard let screen = pointerScreen ?? NSScreen.main else { return }
+    let area = screen.visibleFrame
+    let point = NSPoint(x:floor(area.midX-frame.width/2), y:floor(area.midY-frame.height/2))
+    petPanel.setFrameOrigin(point)
+    UserDefaults.standard.set(NSStringFromPoint(point), forKey:"position")
+}
 if let saved = UserDefaults.standard.string(forKey:"position") {
     petPanel.setFrameOrigin(NSPointFromString(saved))
-    if petPanel.screen == nil { petPanel.center() }
 }
+ensurePetVisible()
+let displayObserver = NotificationCenter.default.addObserver(
+    forName: NSApplication.didChangeScreenParametersNotification, object:nil, queue:.main
+) { _ in ensurePetVisible() }
 petPanel.contentView = pet
 pet.imageScaling = .scaleProportionallyUpOrDown
 let player = AnimationPlayer(pet)

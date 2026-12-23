@@ -71,12 +71,18 @@ struct Settings: View {
             }
             Divider()
             Toggle("显示桌宠",isOn:$model.visible).onChange(of:model.visible) { _, value in
-                if value { resumePet(); petPanel.orderFrontRegardless() }
+                if value { ensurePetVisible(); resumePet(); petPanel.orderFrontRegardless() }
                 else { petPanel.orderOut(nil); player.stop() }
             }
             Toggle("睡觉",isOn:$model.sleeping).onChange(of:model.sleeping) { _, value in
                 resting = value ? "sleep" : "idle"
                 if model.visible && pet.pose != "carry" && pet.pose != "land" && (value || pet.pose == "sleep") { resumePet() }
+            }
+            Button("找回小猫") {
+                ensurePetVisible(center:true)
+                model.visible = true
+                resumePet()
+                petPanel.orderFrontRegardless()
             }
             HStack {
                 Button("预览巨大猫") { model.onFinish() }
